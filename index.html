@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>伊甸世界 · 像素生活模拟</title>
+    <meta name="description" content="伊甸世界：一款纯前端 2D 像素俯视角开放世界生活模拟 RPG。三国六聚落，居民自由生活，灾难可预见，神明只在暗处间接守望。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b3a2a'/%3E%3Cpath d='M16 4l2.6 8.2L27 15l-8.4 2.8L16 26l-2.6-8.2L5 15l8.4-2.8z' fill='%23e8c27a'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-root" aria-label="伊甸世界游戏画面"></div>
+      <div id="vignette"></div>
+
+      <div id="hud" class="hidden">
+        <div id="hud-top-left" class="hud-card">
+          <div class="hud-date-row">
+            <span id="hud-season" class="season-chip">春</span>
+            <span id="hud-day">第 10 日</span>
+            <span id="hud-time" class="mono">07:00</span>
+          </div>
+          <div class="hud-sub-row">
+            <span id="hud-weather">晴</span>
+            <span class="dot">·</span>
+            <span id="hud-settlement">河畔村</span>
+            <span class="dot">·</span>
+            <span id="hud-faction" class="faction-tag">河畔联盟</span>
+          </div>
+          <div id="hud-save-status" class="hud-save">已就绪</div>
+        </div>
+
+        <div id="hud-disaster" class="disaster-banner hidden">
+          <div class="disaster-top">
+            <span id="disaster-title">洪水预警 · 河畔村</span>
+            <span id="disaster-timer" class="mono"></span>
+          </div>
+          <div id="disaster-desc"></div>
+          <div class="bar"><div id="disaster-progress" class="bar-fill"></div></div>
+          <div id="disaster-meta"></div>
+        </div>
+
+        <div id="hud-top-right">
+          <div class="hud-card resource-card">
+            <div class="res-row">
+              <span class="res-label">权柄</span>
+              <div class="mini-bar"><div id="hud-authority-fill"></div></div>
+              <span id="hud-authority-text" class="mono">100/100</span>
+            </div>
+            <div class="res-row">
+              <span class="res-label">眷顾</span>
+              <span id="hud-favor-text" class="gold mono">50</span>
+              <span class="spacer"></span>
+              <span id="hud-god-badge" class="badge">离线规则</span>
+            </div>
+          </div>
+          <div id="minimap-wrap" class="hud-card" title="点击打开大陆地图（M）">
+            <canvas id="minimap" width="200" height="130"></canvas>
+            <div class="minimap-label"><span id="minimap-settlement">河畔村</span> · 点击或按 M 看大陆</div>
+          </div>
+          <div id="zoom-control" class="hud-card zoom-control" aria-label="镜头缩放">
+            <button type="button" id="zoom-out" data-action="zoom-out" title="缩小视野（-）">−</button>
+            <button type="button" id="zoom-value" class="zoom-value" data-action="zoom-reset" title="点击重置为 200%">200%</button>
+            <button type="button" id="zoom-in" data-action="zoom-in" title="拉近视野（+）">+</button>
+          </div>
+        </div>
+
+        <div id="hud-right-buttons">
+          <button type="button" class="hud-btn" data-action="god"><span class="key">G</span>星界终端</button>
+          <button type="button" class="hud-btn" data-action="journal"><span class="key">J</span>手记</button>
+          <button type="button" class="hud-btn" data-action="map"><span class="key">M</span>地图</button>
+          <button type="button" class="hud-btn" data-action="inventory"><span class="key">I</span>行囊</button>
+          <button type="button" class="hud-btn" data-action="settings"><span class="key">Esc</span>设置</button>
+        </div>
+
+        <div id="hud-bottom-left" class="hud-card">
+          <div class="stamina-row">
+            <span class="label">体力</span>
+            <div class="bar stamina-bar"><div id="hud-stamina-fill" class="bar-fill"></div></div>
+            <span id="hud-stamina-text" class="mono">100</span>
+          </div>
+          <div id="hud-quick-items"></div>
+        </div>
+
+        <div id="hud-hint" class="hud-card">
+          <div class="hint-title">旅人指引</div>
+          <div id="hud-hint-text"></div>
+        </div>
+
+        <div id="hud-prompt" class="hidden"><span class="key">E</span><span id="hud-prompt-text"></span></div>
+        <div id="hud-pause-badge" class="hidden">已暂停 · 按 P 继续</div>
+        <div id="hud-controls-tip">WASD / 方向键 移动 · Shift 奔跑 · E 交互 · 滚轮 缩放 · P 暂停 · Esc 菜单</div>
+      </div>
+
+      <div id="toasts" aria-live="polite"></div>
+      <div id="announce" class="hidden"></div>
+      <div id="modal-layer"></div>
+      <div id="boot-veil">
+        <div class="boot-crest">✦</div>
+        <div class="boot-title">伊甸世界</div>
+        <div id="boot-text">正在装载这片大陆…</div>
+      </div>
+      <div id="start-screen" class="hidden"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
